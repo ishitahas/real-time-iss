@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-color);
+  --color-foreground: var(--text-color);
+  --color-primary: #3b82f6;
+  --color-secondary: #f3f4f6;
+  --color-dark-bg: #111827;
+  --color-dark-surface: #1f2937;
+}
+
+@layer base {
+  :root {
+    --bg-color: #f9fafb;
+    --text-color: #111827;
+    --surface-color: #ffffff;
+    --border-color: #e5e7eb;
+  }
+  
+  .dark {
+    --bg-color: #111827;
+    --text-color: #f9fafb;
+    --surface-color: #1f2937;
+    --border-color: #374151;
+  }
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+/* Leaflet Map fixes for Dark Mode */
+.dark .leaflet-layer,
+.dark .leaflet-control-zoom-in,
+.dark .leaflet-control-zoom-out,
+.dark .leaflet-control-attribution {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.map-container {
+  height: 400px;
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  z-index: 10;
+}
